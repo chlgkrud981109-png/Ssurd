@@ -17,7 +17,12 @@
 <meta property="og:site_name" content="Ssurd">
 <meta property="og:title" content="Ssurd — Analysis History">
 <meta property="og:description" content="Review your past cover letter analyses and track your progress over time.">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://ssurd.pages.dev/dashboard.html">
+<meta property="og:image" content="https://ssurd.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ssurd.pages.dev/og-image.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233182f6'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='20' font-weight='700' font-family='system-ui'%3ES%3C/text%3E%3C/svg%3E">
 <script>(function(){var t=null;try{t=localStorage.getItem('ssurd_theme')}catch(e){}
 document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();
@@ -236,13 +241,29 @@ function renderChart(docs){
   // SVG presentation attributes can't hold var() — colors must live in style=""
   document.getElementById('trendChart').innerHTML=`
     <defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" style="stop-color:var(--primary);stop-opacity:.12"/><stop offset="100%" style="stop-color:var(--primary);stop-opacity:0"/></linearGradient></defs>
-    <path d="${pathD}" fill="none" style="stroke:var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="${areaD}" fill="url(#cg)"/>
-    ${pts.map((p,i)=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" style="fill:var(--primary)"/><text x="${p.x.toFixed(1)}" y="${(p.y-10).toFixed(1)}" text-anchor="middle" font-size="10" font-family="DM Mono" style="fill:var(--t2)" font-weight="500">${scores[i]}</text>`).join('')}`;
+    <path id="chartLine" d="${pathD}" fill="none" style="stroke:var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="chartExtras" style="opacity:0;transition:opacity .5s ease">
+      <path d="${areaD}" fill="url(#cg)"/>
+      ${pts.map((p,i)=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" style="fill:var(--primary)"/><text x="${p.x.toFixed(1)}" y="${(p.y-10).toFixed(1)}" text-anchor="middle" font-size="10" font-family="DM Mono" style="fill:var(--t2)" font-weight="500">${scores[i]}</text>`).join('')}
+    </g>`;
   document.getElementById('chartLabels').innerHTML=docs.map(d=>{
     const date=d.createdAt?.toDate?d.createdAt.toDate():new Date();
     return `<span>${date.getMonth()+1}/${date.getDate()}</span>`;
   }).join('');
+
+  // Draw the line in like it's being sketched, then fade in the fill/dots/labels — Toss-style chart reveal.
+  const line=document.getElementById('chartLine'),extras=document.getElementById('chartExtras');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    extras.style.opacity='1';
+  }else{
+    const len=line.getTotalLength();
+    line.style.strokeDasharray=len;
+    line.style.strokeDashoffset=len;
+    void line.getBoundingClientRect();
+    line.style.transition='stroke-dashoffset 1.1s cubic-bezier(.16,1,.3,1)';
+    requestAnimationFrame(()=>{line.style.strokeDashoffset='0';});
+    setTimeout(()=>{extras.style.opacity='1';},650);
+  }
 }
 
 function scoreColor(score){

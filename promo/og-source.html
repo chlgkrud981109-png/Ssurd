@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  html,body{margin:0;padding:0;width:1200px;height:630px;overflow:hidden;background:#0b0b0c}
+  *{box-sizing:border-box}
+  body{
+    font-family:'Segoe UI',Arial,sans-serif;
+    color:#f4f4f5;
+    position:relative;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% 0%, rgba(107,161,255,.10), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 100%, rgba(47,217,138,.06), transparent 60%),
+      #0b0b0c;
+  }
+  .wrap{position:absolute;inset:0;padding:40px 64px;display:flex;flex-direction:column}
+  .logo{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1}
+  .logo .d{color:#6ba1ff}
+  .tag{font-size:14px;color:#71717a;margin-top:6px;font-weight:500}
+  .body{height:336px;display:flex;gap:30px;margin-top:26px;align-items:stretch}
+
+  /* left: skim heatmap card */
+  .card{background:#151517;border:1px solid #2a2a2e;border-radius:20px;padding:26px 30px;display:flex;flex-direction:column;overflow:hidden}
+  .left{flex:1.15}
+  .card-lbl{font-size:13px;color:#71717a;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#6ba1ff}
+  .letter{font-size:16.5px;line-height:1.95;color:#c4c4c8}
+  .s{border-radius:5px;padding:2px 5px}
+  .s.hold{background:rgba(47,217,138,.16);color:#f4f4f5}
+  .s.lose{background:rgba(255,92,103,.16);color:#f4f4f5;text-decoration:underline;text-decoration-color:#ff5c67;text-underline-offset:4px;text-decoration-thickness:2px}
+  .dropline{display:flex;align-items:center;gap:12px;margin:14px 0 2px;color:#ff5c67;font-size:14px;font-weight:700}
+  .dropline::before,.dropline::after{content:'';flex:1;height:1px;background:#ff5c67;opacity:.45}
+
+  /* right: score card */
+  .right{flex:.85;justify-content:center}
+  .score-row{display:flex;align-items:baseline;gap:10px}
+  .score-num{font-size:88px;font-weight:700;letter-spacing:-.04em;line-height:1;color:#2fd98a;font-family:Consolas,monospace}
+  .score-of{font-size:19px;color:#52525b;font-weight:600}
+  .grade{display:inline-block;margin-top:14px;font-size:14px;font-weight:700;padding:6px 18px;border-radius:99px;background:rgba(47,217,138,.15);color:#2fd98a}
+  .bars{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+  .bar-row{display:flex;align-items:center;gap:12px}
+  .bar-lbl{font-size:13px;color:#a1a1aa;width:92px;flex-shrink:0}
+  .track{flex:1;height:6px;background:#232327;border-radius:3px;overflow:hidden}
+  .fill{height:100%;border-radius:3px}
+  .chips{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+  .chip{font-size:13px;font-weight:700;padding:6px 14px;border-radius:99px}
+
+  .headline{font-size:25px;font-weight:700;letter-spacing:-.02em;margin-top:22px;line-height:1.3}
+  .headline .hl{color:#6ba1ff}
+  .footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+  .sub{font-size:15px;color:#71717a}
+  .url{font-size:15px;font-weight:700;color:#f4f4f5;background:#1c1c1f;border:1px solid #2a2a2e;border-radius:99px;padding:8px 20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">Ss<span class="d">.</span>urd</div>
+  <div class="tag">AI Cover Letter Analysis</div>
+
+  <div class="body">
+    <div class="card left">
+      <div class="card-lbl"><span class="dot"></span>The 7-second recruiter skim</div>
+      <div class="letter">
+        <span class="s hold">I led the redesign of our onboarding flow,</span>
+        <span class="s hold">cutting drop-off by 31% in one quarter.</span>
+        <span class="s lose">I am a passionate, hard-working team player</span>
+        <div class="dropline">recruiter stops reading here</div>
+        <span class="s">who thrives in fast-paced environments</span>
+        <span class="s hold">and shipped three product launches in six months.</span>
+      </div>
+    </div>
+
+    <div class="card right">
+      <div class="score-row">
+        <span class="score-num">78</span>
+        <span class="score-of">/100</span>
+      </div>
+      <span class="grade">Grade B</span>
+      <div class="bars">
+        <div class="bar-row"><span class="bar-lbl">Relevance</span><div class="track"><div class="fill" style="width:91%;background:#2fd98a"></div></div></div>
+        <div class="bar-row"><span class="bar-lbl">Specificity</span><div class="track"><div class="fill" style="width:76%;background:#6ba1ff"></div></div></div>
+        <div class="bar-row"><span class="bar-lbl">Impact</span><div class="track"><div class="fill" style="width:83%;background:#2fd98a"></div></div></div>
+      </div>
+      <div class="chips">
+        <span class="chip" style="background:rgba(47,217,138,.15);color:#2fd98a">ATS 88 · Pass</span>
+        <span class="chip" style="background:rgba(107,161,255,.15);color:#6ba1ff">JD match 81%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="headline">Reads your cover letter like a <span class="hl">recruiter</span> — not a chatbot.</div>
+  <div class="footer">
+    <div class="sub">Free ATS check · Skim heatmap · Interview prep — no signup</div>
+    <div class="url">ssurd.pages.dev</div>
+  </div>
+</div>
+</body>
+</html>

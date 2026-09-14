@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ssurd promo reel 01 — screen-record this</title>
+<style>
+/* 9:16 vertical stage. Record at 1080×1920 (Chrome DevTools device toolbar → Responsive 1080×1920, or OBS crop). */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0b0b0c;--surface:#151517;--surface2:#232327;--border:#3a3a3f;
+  --t1:#f4f4f5;--t2:#a1a1aa;--t3:#71717a;
+  --blue:#6ba1ff;--green:#2fd98a;--red:#ff5c67;--yellow:#fbbf24;
+  --greenbg:rgba(47,217,138,.14);--redbg:rgba(255,92,103,.14);--bluebg:rgba(107,161,255,.14);
+}
+html,body{height:100%}
+body{background:#000;display:flex;align-items:center;justify-content:center;font-family:Inter,'Noto Sans KR',-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:min(100vw,calc(100vh*9/16));aspect-ratio:9/16;background:var(--bg);overflow:hidden;color:var(--t1)}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7%;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.scene.on{opacity:1}
+
+/* countdown */
+#count{font-size:18cqw;font-weight:700;color:var(--t1)}
+#stage{container-type:size}
+.hint{position:absolute;bottom:6%;font-size:2.6cqw;color:var(--t3);text-align:center;width:100%}
+
+/* hook */
+.hook-line{font-size:7.2cqw;font-weight:700;line-height:1.25;letter-spacing:-.03em;text-align:center;opacity:0;transform:translateY(20px);transition:all .5s cubic-bezier(.16,1,.3,1)}
+.hook-line.show{opacity:1;transform:none}
+.hook-line .em{color:var(--blue)}
+.hook-line.l2{margin-top:4cqw;color:var(--t2);font-size:5.4cqw}
+
+/* app frame */
+.app{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:4cqw;overflow:hidden;text-align:left}
+.app-head{display:flex;align-items:center;gap:1.6cqw;padding:2.6cqw 3.4cqw;border-bottom:1px solid #232326;background:#1c1c1f}
+.dot{width:1.8cqw;height:1.8cqw;border-radius:50%;background:var(--surface2)}
+.app-title{font-size:2.4cqw;color:var(--t3);margin-left:1.6cqw;font-family:'DM Mono',monospace}
+.app-status{margin-left:auto;font-size:2.4cqw;color:var(--t3);font-weight:500}
+.app-status.done{color:var(--green)}
+.app-body{padding:4cqw}
+.field-lbl{font-size:2.6cqw;color:var(--t3);font-weight:500;margin-bottom:1.6cqw}
+.role-chip{display:inline-block;font-size:2.8cqw;font-weight:600;background:var(--bluebg);color:var(--blue);border-radius:99px;padding:1.2cqw 3cqw;margin-bottom:3.4cqw}
+.letter-box{background:#1c1c1f;border:1px solid #232326;border-radius:2.4cqw;padding:3.4cqw;min-height:56cqw;font-size:3cqw;line-height:1.85;color:var(--t2);position:relative;overflow:hidden}
+.caret{display:inline-block;width:.5cqw;height:3.4cqw;background:var(--blue);vertical-align:-0.5cqw;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.scanbeam{position:absolute;left:0;right:0;top:-8cqw;height:7cqw;background:linear-gradient(180deg,transparent,rgba(107,161,255,.22),transparent);opacity:0}
+.scanbeam.go{animation:sweep 1.6s ease forwards}
+@keyframes sweep{0%{top:-8cqw;opacity:1}100%{top:105%;opacity:0}}
+.s{border-radius:1cqw;padding:.3cqw .8cqw;transition:background .4s,color .4s}
+.s.hold{background:var(--greenbg);color:var(--t1)}
+.s.lose{background:var(--redbg);color:var(--t1);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.9cqw;text-decoration-thickness:.3cqw}
+.dropline{display:flex;align-items:center;gap:2cqw;margin:2cqw 0;color:var(--red);font-size:2.5cqw;font-weight:700;opacity:0;transform:scale(.9);transition:all .45s cubic-bezier(.16,1,.3,1);white-space:nowrap}
+.dropline::before,.dropline::after{content:'';flex:1;height:.25cqw;background:var(--red);opacity:.5}
+.dropline.show{opacity:1;transform:none}
+
+/* score card */
+.score-card{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:4cqw;padding:6cqw;text-align:center}
+.sc-lbl{font-size:2.8cqw;color:var(--t3);font-weight:500;margin-bottom:2cqw}
+.sc-num{font-size:24cqw;font-weight:700;line-height:1;letter-spacing:-.04em;font-family:'DM Mono',monospace}
+.sc-grade{display:inline-block;font-size:3cqw;font-weight:600;border-radius:99px;padding:1.4cqw 4cqw;margin-top:3cqw;opacity:0;transform:scale(.5);transition:all .4s cubic-bezier(.16,1,.3,1)}
+.sc-grade.show{opacity:1;transform:none}
+.delta{display:inline-block;font-size:3.4cqw;font-weight:700;border-radius:99px;padding:1.4cqw 4cqw;background:var(--greenbg);color:var(--green);margin-top:3cqw;opacity:0;transform:translateY(12px);transition:all .4s cubic-bezier(.16,1,.3,1);font-family:'DM Mono',monospace}
+.delta.show{opacity:1;transform:none}
+
+/* apply fix */
+.fixwrap{width:100%;text-align:left}
+.ba{border-radius:2.4cqw;padding:3cqw 3.6cqw;font-size:3cqw;line-height:1.7;margin-bottom:2cqw;opacity:0;transform:translateY(14px);transition:all .45s cubic-bezier(.16,1,.3,1)}
+.ba.show{opacity:1;transform:none}
+.ba-b{background:var(--redbg);border-left:.6cqw solid var(--red);color:var(--t1)}
+.ba-a{background:var(--greenbg);border-left:.6cqw solid var(--green);color:var(--t1);font-weight:600}
+.ba-tag{font-size:2.2cqw;font-weight:700;margin-bottom:1cqw}
+.ba-b .ba-tag{color:var(--red)}.ba-a .ba-tag{color:var(--green)}
+.fixbtn{display:inline-flex;align-items:center;gap:1.5cqw;font-size:3cqw;font-weight:600;background:var(--bluebg);color:var(--blue);border-radius:99px;padding:2cqw 4.6cqw;margin:2cqw 0 4cqw;opacity:0;transition:all .3s;position:relative}
+.fixbtn.show{opacity:1}
+.fixbtn.pressed{background:var(--blue);color:#0b0b0c;transform:scale(.96)}
+.bigtext{font-size:6.4cqw;font-weight:700;line-height:1.3;letter-spacing:-.03em;text-align:center;margin-bottom:3cqw}
+.subtext{font-size:3.4cqw;color:var(--t2);text-align:center;line-height:1.6}
+
+/* end card */
+.logo{font-size:11cqw;font-weight:700;letter-spacing:-.03em}
+.logo .d{color:var(--blue)}
+.end-tags{display:flex;gap:2cqw;margin-top:5cqw;flex-wrap:wrap;justify-content:center}
+.end-tag{font-size:3cqw;font-weight:600;border-radius:99px;padding:1.6cqw 4cqw}
+.url{margin-top:6cqw;font-size:4.2cqw;font-weight:600;color:var(--t1);background:var(--surface2);border-radius:99px;padding:2.4cqw 6cqw}
+
+#replay{position:fixed;top:16px;right:16px;z-index:99;background:#232327;color:#f4f4f5;border:1px solid #3a3a3f;border-radius:99px;padding:8px 18px;font-size:13px;cursor:pointer;font-family:inherit;display:none}
+</style>
+</head>
+<body>
+<button id="replay" onclick="location.reload()">↻ Replay</button>
+<div id="stage">
+
+  <!-- 0: countdown -->
+  <div class="scene on" id="sc0">
+    <div id="count">3</div>
+    <div class="hint">지금 화면 녹화를 시작하세요 · 카운트다운 후 자동 재생</div>
+  </div>
+
+  <!-- 1: hook -->
+  <div class="scene" id="sc1">
+    <div class="hook-line" id="h1">Recruiters spend<br><span class="em">7 seconds</span><br>on your cover letter.</div>
+    <div class="hook-line l2" id="h2">Watch where they<br><b style="color:var(--red)">stop reading</b> 👀</div>
+  </div>
+
+  <!-- 2: app + letter typing -->
+  <div class="scene" id="sc2">
+    <div class="app">
+      <div class="app-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="app-title">ssurd — analysis</span><span class="app-status" id="status">Paste your letter</span></div>
+      <div class="app-body">
+        <div class="field-lbl">Target role</div>
+        <span class="role-chip">Product Manager · Google</span>
+        <div class="field-lbl">Your letter</div>
+        <div class="letter-box" id="letterBox"><span id="typed"></span><span class="caret" id="caret"></span>
+          <div class="scanbeam" id="beam"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3: score reveal (low) -->
+  <div class="scene" id="sc3">
+    <div class="score-card">
+      <div class="sc-lbl">Cover letter score</div>
+      <div class="sc-num" id="score1" style="color:var(--yellow)">0</div>
+      <div><span class="sc-grade" id="grade1" style="background:var(--redbg);color:var(--red)">Grade C</span></div>
+    </div>
+  </div>
+
+  <!-- 4: apply fix -->
+  <div class="scene" id="sc4">
+    <div class="fixwrap">
+      <div class="bigtext">One click fix ⚡</div>
+      <div class="ba ba-b" id="bab"><div class="ba-tag">BEFORE</div>"I am a passionate, hard-working team player."</div>
+      <div style="text-align:center"><span class="fixbtn" id="fixbtn">⚡ Apply fix</span></div>
+      <div class="ba ba-a" id="baa"><div class="ba-tag">AFTER</div>"Led a 6-person team to a payments launch that grew activation 23% in one quarter."</div>
+    </div>
+  </div>
+
+  <!-- 5: score up -->
+  <div class="scene" id="sc5">
+    <div class="score-card">
+      <div class="sc-lbl">Re-analyzed</div>
+      <div class="sc-num" id="score2" style="color:var(--green)">54</div>
+      <div><span class="sc-grade show" id="grade2" style="background:var(--greenbg);color:var(--green)">Grade B</span></div>
+      <div><span class="delta" id="delta">▲ +24 vs v1</span></div>
+    </div>
+  </div>
+
+  <!-- 6: end card -->
+  <div class="scene" id="sc6">
+    <div class="logo">Ss<span class="d">.</span>urd</div>
+    <div class="subtext" style="margin-top:3cqw">An AI that reads your letter<br>the way recruiters actually do.</div>
+    <div class="end-tags">
+      <span class="end-tag" style="background:var(--greenbg);color:var(--green)">Free</span>
+      <span class="end-tag" style="background:var(--bluebg);color:var(--blue)">No signup</span>
+      <span class="end-tag" style="background:var(--surface2);color:var(--t2)">30 seconds</span>
+    </div>
+    <div class="url">ssurd.pages.dev</div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll('.scene').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');};
+const t=(ms,fn)=>setTimeout(fn,ms);
+
+// The sample letter, sentence by sentence with heat ratings
+const SENTS=[
+  {txt:"Dear Hiring Manager, I am writing to express my interest in the Product Manager position.",heat:"skim"},
+  {txt:"I am a passionate, hard-working team player with excellent communication skills.",heat:"lose",drop:true},
+  {txt:"I thrive in fast-paced environments and think outside the box.",heat:"lose"},
+  {txt:"In my previous role, I was responsible for managing various projects.",heat:"skim"},
+  {txt:"I believe I would be a perfect fit for your esteemed company.",heat:"lose"},
+  {txt:"Thank you for your consideration.",heat:"skim"},
+];
+
+function countScore(el,from,to,dur){
+  const t0=performance.now();
+  const step=now=>{
+    const p=Math.min(1,(now-t0)/dur);
+    el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));
+    if(p<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// ── Timeline ──
+// 0-3s countdown → 3-8s hook → 8-15.5s type+scan+heatmap → 15.5-19s score 54 →
+// 19-24s apply fix → 24-28s score 78 → 28s+ end card
+let n=3;
+const cd=setInterval(()=>{
+  n--;
+  if(n>0)$('count').textContent=n;
+  else{clearInterval(cd);start();}
+},1000);
+
+function start(){
+  // HOOK
+  show('sc1');
+  t(200,()=>$('h1').classList.add('show'));
+  t(1800,()=>$('h2').classList.add('show'));
+
+  // APP: fast typing
+  t(4600,()=>{
+    show('sc2');
+    const typed=$('typed');
+    const full=SENTS.map(s=>s.txt).join(' ');
+    let i=0;
+    const chunk=()=>{
+      i=Math.min(full.length,i+7);
+      typed.textContent=full.slice(0,i);
+      if(i<full.length)t(28,chunk);
+      else{
+        $('caret').style.display='none';
+        $('status').textContent='Analyzing…';
+        // scan beam
+        t(400,()=>$('beam').classList.add('go'));
+        // heatmap paint
+        t(1900,()=>{
+          typed.innerHTML=SENTS.map((s,idx)=>
+            `<span class="s" id="ss${idx}">${s.txt}</span>${s.drop?`<div class="dropline" id="dl">a skimming recruiter stops reading here</div>`:' '}`
+          ).join('');
+          SENTS.forEach((s,idx)=>t(250*idx,()=>$('ss'+idx).classList.add(s.heat)));
+          t(250*SENTS.length+200,()=>{$('dl').classList.add('show');$('status').textContent='Complete ✓';$('status').classList.add('done');});
+        });
+      }
+    };
+    chunk();
+  });
+
+  // SCORE 54
+  t(15500,()=>{
+    show('sc3');
+    countScore($('score1'),0,54,1100);
+    t(1300,()=>$('grade1').classList.add('show'));
+  });
+
+  // APPLY FIX
+  t(19000,()=>{
+    show('sc4');
+    t(200,()=>$('bab').classList.add('show'));
+    t(900,()=>$('fixbtn').classList.add('show'));
+    t(1900,()=>{$('fixbtn').classList.add('pressed');$('fixbtn').textContent='✓ Applied';});
+    t(2400,()=>$('baa').classList.add('show'));
+  });
+
+  // SCORE 78
+  t(24000,()=>{
+    show('sc5');
+    countScore($('score2'),54,78,1200);
+    t(1500,()=>$('delta').classList.add('show'));
+  });
+
+  // END CARD
+  t(28000,()=>{
+    show('sc6');
+    t(3500,()=>{document.getElementById('replay').style.display='block';});
+  });
+}
+</script>
+</body>
+</html>

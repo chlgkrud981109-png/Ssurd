@@ -17,7 +17,12 @@
 <meta property="og:site_name" content="Ssurd">
 <meta property="og:title" content="Ssurd — Cover Letter Analysis">
 <meta property="og:description" content="Get your cover letter scored by AI trained on senior HR expertise. Score + tailored feedback in 30 seconds.">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://ssurd.pages.dev/write.html">
+<meta property="og:image" content="https://ssurd.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ssurd.pages.dev/og-image.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233182f6'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='20' font-weight='700' font-family='system-ui'%3ES%3C/text%3E%3C/svg%3E">
 <script>(function(){var t=null;try{t=localStorage.getItem('ssurd_theme')}catch(e){}
 document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();
@@ -321,7 +326,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
       </div>
     </div>
   </div>
-  <div class="score-blk">
+  <div id="scoreBlk" class="score-blk reveal">
     <div class="score-l">
       <div id="scoreNum" class="score-num">—</div>
       <div id="scoreDelta" class="hidden" style="margin-top:4px"></div>
@@ -334,15 +339,15 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
       <div class="sbar-rows" id="scoreBars"></div>
     </div>
   </div>
-  <div id="skimSec" class="hidden"></div>
-  <div class="pf-sec">
+  <div id="skimSec" class="hidden reveal"></div>
+  <div id="pfSec" class="pf-sec reveal">
     <div class="r-col-hd r"><span class="hd-dot"></span>Priority Fixes — Before / After</div>
     <div id="impList"></div>
   </div>
-  <div id="atsSec" class="hidden"></div>
-  <div id="jdSecR" class="hidden"></div>
-  <div id="ivSec" class="hidden"></div>
-  <div class="r-body r-body2">
+  <div id="atsSec" class="hidden reveal"></div>
+  <div id="jdSecR" class="hidden reveal"></div>
+  <div id="ivSec" class="hidden reveal"></div>
+  <div id="rBody" class="r-body r-body2 reveal">
     <div class="r-col">
       <div class="r-col-hd g"><span class="hd-dot"></span>What You Did Well</div>
       <div id="strList"></div>
@@ -353,14 +358,14 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
       <div class="kw-sec"><div class="kw-lbl">Suggested Keywords</div><div class="kw-list" id="kwMs"></div></div>
     </div>
   </div>
-  <div class="one-tip">
+  <div id="oneTip" class="one-tip reveal">
     <div style="width:40px;height:40px;border-radius:var(--r-md);background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;color:var(--primary)">✦</div>
     <div>
       <div class="ot-lbl">Senior recruiter's verdict</div>
       <div id="otText" class="ot-text"></div>
     </div>
   </div>
-  <div id="ciSec" class="ci-sec hidden"></div>
+  <div id="ciSec" class="ci-sec hidden reveal"></div>
 
   <div class="r-footer">
     <button class="btn-re" onclick="resetToInput()">← New Analysis</button>
@@ -827,6 +832,37 @@ function animateScore(el,target,dur=1000){
   requestAnimationFrame(step);
 }
 
+// Stagger the result-screen sections into view top-to-bottom, like a report assembling itself.
+function revealSections(){
+  const ids=['scoreBlk','skimSec','pfSec','atsSec','jdSecR','ivSec','rBody','oneTip','ciSec'];
+  const els=ids.map(id=>document.getElementById(id)).filter(Boolean).filter(el=>!el.classList.contains('hidden'));
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  els.forEach((el,i)=>{
+    el.classList.remove('on');
+    if(reduced){el.classList.add('on');return;}
+    void el.offsetWidth; // reflow so re-analysis replays the animation
+    setTimeout(()=>el.classList.add('on'),70*i);
+  });
+}
+
+// Paint the skim heatmap sentence-by-sentence instead of dumping it fully colored —
+// this is the same "aha" beat as the promo demo, now live in the real report.
+function paintSkimHeatmap(container,dropIdx,baseDelay=550){
+  const spans=container.querySelectorAll('.skim-s');
+  const dropEl=container.querySelector('.skim-drop');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    spans.forEach(el=>el.classList.add(el.dataset.heat));
+    if(dropEl)dropEl.classList.add('show');
+    return;
+  }
+  spans.forEach((el,i)=>{
+    setTimeout(()=>{
+      el.classList.add(el.dataset.heat);
+      if(dropEl&&i===dropIdx)dropEl.classList.add('show');
+    },baseDelay+90*i); // baseDelay lets the section's own fade-in (revealSections) finish first
+  });
+}
+
 const CHECKOUT_URL='https://ssurd.lemonsqueezy.com/checkout/buy/564ac14e-d752-41eb-a45c-f7f187b37dc4';
 
 // ── Teaser (no-login) analysis ──
@@ -928,6 +964,7 @@ function renderTeaserResult(r,job){
   document.getElementById('kwMs').innerHTML='';
   document.getElementById('otText').textContent='Sign up free to read your HR verdict.';
   const ciSec=document.getElementById('ciSec');ciSec.classList.add('hidden');ciSec.innerHTML='';
+  revealSections();
 }
 
 function lockSkeleton(label){
@@ -983,6 +1020,7 @@ function renderLockedResult(r,job){
   document.getElementById('kwM').innerHTML=`<div class="lock-badge">🔒 Keyword analysis</div>`;
   document.getElementById('otText').textContent='Unlock the full report to read your HR verdict.';
   const ciSec=document.getElementById('ciSec');ciSec.classList.add('hidden');ciSec.innerHTML='';
+  revealSections();
 }
 
 function renderResult(r,job,opts={}){
@@ -1065,7 +1103,7 @@ function renderResult(r,job,opts={}){
       let body='';
       for(let i=0;i<n;i++){
         const h=['hold','skim','lose'].includes(r.skim.heat[i])?r.skim.heat[i]:'skim';
-        body+=`<span class="skim-s ${h}">${esc(sentences[i])}</span> `;
+        body+=`<span class="skim-s" data-heat="${h}">${esc(sentences[i])}</span> `;
         if(i===drop&&i<n-1)body+=`<span class="skim-drop">a skimming recruiter stops reading here</span>`;
       }
       skimSec.innerHTML=`<div class="skim-sec">
@@ -1080,6 +1118,7 @@ function renderResult(r,job,opts={}){
         ${r.skim.verdict?`<div class="skim-verdict">"${esc(r.skim.verdict)}"</div>`:''}
         <div class="skim-body">${body}</div>
       </div>`;
+      paintSkimHeatmap(skimSec,drop);
     }else{skimSec.classList.add('hidden');skimSec.innerHTML='';}
   }else{skimSec.classList.add('hidden');skimSec.innerHTML='';}
 
@@ -1179,6 +1218,7 @@ function renderResult(r,job,opts={}){
   } else {
     ciSec.classList.add('hidden');
   }
+  revealSections();
 }
 
 function markSaved(ok){
