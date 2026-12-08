@@ -32,7 +32,9 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
 <link rel="stylesheet" href="style.css">
 <style>
 main{padding:104px 28px 80px;max-width:1000px;margin:0 auto}
-@media(max-width:768px){main{padding:88px 18px 60px}}
+.page-header{position:relative}
+.dash-deco{top:-12px;right:2px;--w:78px;--rot:9deg;--delay:.7s}
+@media(max-width:768px){main{padding:88px 18px 60px} .dash-deco{top:-6px;right:-2px;--w:54px}}
 </style>
 </head>
 <body>
@@ -58,6 +60,7 @@ main{padding:104px 28px 80px;max-width:1000px;margin:0 auto}
 
 <main>
   <div class="page-header">
+    <span class="deco dash-deco" aria-hidden="true"><span><img src="mascots/pink-ribbon.png" alt="" width="760" height="760" class="mascot-boing" onclick="pokeMascot(this)"/></span></span>
     <h1 class="page-h1">Your history</h1>
     <p class="page-sub">Every version you ran, and where the score went.</p>
   </div>
@@ -309,6 +312,11 @@ function renderHistory(docs,groups){
 }
 
 window.handleLogout=async()=>{await signOut(auth);location.href='index.html';};
+// Tap a mascot and it bounces — the same spring used on the landing page.
+window.pokeMascot=el=>{
+  el.classList.remove('boing');void el.offsetWidth;
+  el.classList.add('boing');setTimeout(()=>el.classList.remove('boing'),800);
+};
 </script>
 </body>
 </html>

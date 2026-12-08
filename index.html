@@ -72,6 +72,22 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
 :root[data-theme="dark"] .mascot-wrap{background:transparent}
 .hero-mascot{width:100%;max-width:340px;height:auto;mix-blend-mode:multiply;user-select:none;-webkit-user-drag:none}
 
+/* Holiday companions — the five felt mascots wander the page. Offsets sit in
+   whitespace only; the mobile block below shrinks them into the corners. */
+.hero-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:340px}
+.hero-deco-a{top:1%;right:-10px;--w:104px;--rot:8deg;--delay:.2s}
+.hero-deco-b{bottom:2%;left:-7%;--w:90px;--rot:-9deg;--delay:.7s;--dur:10s}
+.hero-deco-c{top:53%;right:-24px;--w:70px;--rot:-13deg;--delay:1.2s;--dur:8.5s}
+.demo-wrap{position:relative}
+.demo-peek{top:-34px;right:-4px;--w:86px;--rot:10deg;--delay:.9s}
+.demo-wrap .demo-card{position:relative;z-index:2}
+.ba-wrap{position:relative}
+.ba-peek{bottom:-24px;left:-14px;--w:82px;--rot:-10deg;--delay:.5s;--dur:9.5s}
+.ba-wrap .ba-card{position:relative;z-index:2}
+.cta-stage{position:relative;display:inline-block}
+.cta-deco-l{bottom:-2px;left:-74px;--w:64px;--rot:-13deg;--delay:.3s;--dur:8.5s}
+.cta-deco-r{top:2px;right:-76px;--w:58px;--rot:11deg;--delay:1s}
+
 /* instant try */
 .try-box{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-xl);padding:10px;box-shadow:var(--shadow);max-width:560px}
 .try-area{width:100%;min-height:96px;border:none;background:transparent;resize:none;outline:none;
@@ -161,8 +177,12 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
 
 @media(max-width:960px){
   .hero-grid{grid-template-columns:1fr;gap:8px}
+  .hero-stage{order:-1;max-width:262px;margin:0 auto 8px;min-height:232px}
   .mascot-wrap{order:-1;max-width:220px;margin:0 auto 8px;border-radius:32px}
   .hero-mascot{max-width:220px}
+  .hero-deco-a{top:-4%;right:-6px;--w:64px}
+  .hero-deco-b{bottom:-2%;left:-5%;--w:56px}
+  .hero-deco-c{top:52%;right:-14px;--w:44px}
   .split{grid-template-columns:1fr;gap:36px}
   .split-rev .split-l{order:0}
   .steps{grid-template-columns:1fr;gap:32px}
@@ -178,6 +198,12 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
   .demo-card,.ba-card{padding:22px 20px}
   .cta{padding:72px 18px 80px}
   .band{margin-top:72px}
+}
+@media(max-width:640px){
+  .demo-peek{top:-22px;right:-2px;--w:58px}
+  .ba-peek{bottom:-16px;left:-8px;--w:56px}
+  .cta-deco-l{left:-56px;--w:48px}
+  .cta-deco-r{right:-56px;--w:44px}
 }
 </style>
 </head>
@@ -248,8 +274,13 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
           <span>No signup · 3 free checks a month</span>
         </div>
       </div>
-      <div class="mascot-wrap rv d2 mascot-idle">
-        <img src="mascot.png" alt="Ssurd mascot" class="hero-mascot mascot-boing" width="680" height="680" onclick="pokeMascot(this)"/>
+      <div class="hero-stage rv d2">
+        <div class="mascot-wrap mascot-idle">
+          <img src="mascot.png" alt="Ssurd mascot" class="hero-mascot mascot-boing" width="760" height="760" onclick="pokeMascot(this)"/>
+        </div>
+        <span class="deco hero-deco-a" aria-hidden="true"><span><img src="mascots/mint-santa.png" alt="" width="760" height="760" class="mascot-boing" onclick="pokeMascot(this)"/></span></span>
+        <span class="deco hero-deco-b" aria-hidden="true"><span><img src="mascots/yellow-star.png" alt="" width="760" height="760" class="mascot-boing" onclick="pokeMascot(this)"/></span></span>
+        <span class="deco hero-deco-c" aria-hidden="true"><span><img src="mascots/pink-ribbon.png" alt="" width="760" height="760" class="mascot-boing" onclick="pokeMascot(this)"/></span></span>
       </div>
     </div>
   </section>
@@ -264,7 +295,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
           <p class="sec-p" style="margin-bottom:28px">Recruiters skim before they read. Ssurd marks every sentence the way a real first pass does — what holds attention, what gets glossed over, and where a reader quietly moves to the next application.</p>
           <a href="write.html?sample=1" class="btn-dark">Try it on a sample</a>
         </div>
-        <div class="rv d1">
+        <div class="rv d1 demo-wrap">
           <div class="demo-card">
             <div class="demo-lbl"><span>Cover letter · Product Manager</span><span>First pass</span></div>
             <div class="demo-body">
@@ -280,6 +311,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
               <span><i style="background:var(--red-bg);border:1px solid var(--red)"></i>loses the reader</span>
             </div>
           </div>
+          <span class="deco demo-peek" aria-hidden="true"><span><img src="mascots/coral-beanie.png" alt="" width="760" height="760" loading="lazy" class="mascot-boing" onclick="pokeMascot(this)"/></span></span>
         </div>
       </div>
     </section>
@@ -288,7 +320,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
   <!-- Proof 2: before / after rewrite -->
   <section class="sec">
     <div class="split split-rev">
-      <div class="split-l rv d1">
+      <div class="split-l rv d1 ba-wrap">
         <div class="ba-card">
           <div class="ba-line out">
             <div class="ba-tag">Before</div>
@@ -305,6 +337,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
             </div>
           </div>
         </div>
+        <span class="deco ba-peek" aria-hidden="true"><span><img src="mascots/yellow-star.png" alt="" width="760" height="760" loading="lazy" class="mascot-boing" onclick="pokeMascot(this)"/></span></span>
       </div>
       <div class="rv">
         <div class="sec-label">A rewrite, not a score</div>
@@ -393,7 +426,11 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
 
   <section class="cta">
     <div class="rv">
-      <img src="mascot.png" alt="" class="cta-mascot mascot-boing" width="680" height="680" aria-hidden="true" onclick="pokeMascot(this)"/>
+      <div class="cta-stage">
+        <img src="mascot.png" alt="" class="cta-mascot mascot-boing" width="760" height="760" aria-hidden="true" onclick="pokeMascot(this)"/>
+        <span class="deco cta-deco-l" aria-hidden="true"><span><img src="mascots/coral-beanie.png" alt="" width="760" height="760" loading="lazy" class="mascot-boing" onclick="pokeMascot(this)"/></span></span>
+        <span class="deco cta-deco-r" aria-hidden="true"><span><img src="mascots/mint-santa.png" alt="" width="760" height="760" loading="lazy" class="mascot-boing" onclick="pokeMascot(this)"/></span></span>
+      </div>
       <h2>Your next draft can be the good one.</h2>
       <p>Paste it. See what a recruiter sees. Fix the line that loses them.</p>
       <button class="btn-primary btn-lg" onclick="scrollToTry()">Check my letter — free</button>

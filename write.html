@@ -42,12 +42,16 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
 @media(max-width:960px){
   .form-grid{gap:0}
 }
+/* Holiday companion sitting in the heading whitespace */
+.form-top{position:relative}
+.form-deco{top:-4px;right:10px;--w:76px;--rot:7deg;--delay:.5s}
+@media(max-width:900px){.form-deco{display:none}}
 </style>
 </head>
 <body>
 
 <div id="loadingOverlay" class="loading-overlay hidden">
-  <div class="lo-mascot"><img src="mascot.png" alt=""/></div>
+  <div class="lo-mascot"><img src="mascots/blue-scarf.png" alt=""/></div>
   <div>
     <div class="lo-title">Reading your letter</div>
     <div class="lo-sub">The way a senior recruiter would.</div>
@@ -97,6 +101,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
 <div id="viewInput" style="padding-top:84px">
   <section class="form-sec form-wide">
     <div class="form-top rv">
+      <span class="deco form-deco" aria-hidden="true"><span><img src="mascots/yellow-star.png" alt="" width="760" height="760" class="mascot-boing" onclick="pokeMascot(this)"/></span></span>
       <h1 class="form-h2">Check your cover letter</h1>
       <p class="form-sub">Paste it once. See the read a senior recruiter gives it, and the rewrite to go with it.</p>
     </div>
@@ -185,7 +190,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
       <aside class="side-preview rv d2">
         <div class="sp-card" id="liveCoach">
           <div class="sp-lbl">
-            <span class="mascot-chip"><img src="mascot.png" alt=""/></span>
+            <span class="mascot-chip"><img src="mascots/mint-santa.png" alt=""/></span>
             Live coach
           </div>
           <div class="lc-metric"><span class="lc-lbl">Length</span><span class="lc-val idle" id="lcLen">start typing…</span></div>
@@ -1436,6 +1441,11 @@ function resetAnalyzeBtn(){
   b.textContent=teaserMode?'Get my free check — no signup':'Analyze my letter';
 }
 window.handleLogout=async()=>{await signOut(auth);location.href='index.html';};
+// Tap a mascot and it bounces — the same spring used on the landing page.
+window.pokeMascot=el=>{
+  el.classList.remove('boing');void el.offsetWidth;
+  el.classList.add('boing');setTimeout(()=>el.classList.remove('boing'),800);
+};
 </script>
 </body>
 </html>
