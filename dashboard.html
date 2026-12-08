@@ -138,7 +138,7 @@ const hide=id=>{document.getElementById(id).classList.add('hidden');};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
 
 onAuthStateChanged(auth, async user=>{
-  if(!user){hide('loadingState');show('loginPrompt');return;}
+  if(!user){hide('loadingState');hide('newAnalysisBtn');show('loginPrompt');return;}
   hide('navLoginBtn');
   const nu=document.getElementById('navUser');nu.classList.remove('hidden');nu.style.display='flex';
   document.getElementById('navUserName').textContent=user.displayName||user.email;
