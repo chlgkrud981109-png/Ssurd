@@ -106,7 +106,7 @@ export async function onRequestPost({ request, env }) {
       },
       body: JSON.stringify({
         model: 'claude-sonnet-4-6',
-        max_tokens: 5000,
+        max_tokens: 6000,
         messages: [{ role: 'user', content: prompt }],
       }),
     });
@@ -369,12 +369,15 @@ ${co.news.map((n, i) => `${i+1}. "${n.title}" (${n.source})`).join('\n')}
 
 For each company above, provide 1-sentence job-application insight per news item — how does this news affect what this candidate should emphasize? Be direct and specific.
 ` : ''}
+Return ALSO tailoredOpening: the strongest opening paragraph this candidate could actually send for THIS role. It must be copy-ready as written — no "[Company]" placeholders, no advice, just the paragraph.
+
 Return ONLY the JSON object below. Do not include any other text or explanation:
 
 {
   "score": <overall score 0-100 integer>,
   "grade": <"S" | "A" | "B" | "C" | "D">,
   "summary": "<one-sentence honest assessment focusing on the single biggest factor, max 120 characters>",
+  "tailoredOpening": "<a ready-to-paste replacement for the letter's opening paragraph — 2-3 sentences, first person, specific to this role and to the job description if one was given, no clichés, no placeholder brackets, max 320 characters>",
   "scores": {
     "relevance": <0-100>,
     "specificity": <0-100>,

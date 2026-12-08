@@ -3,9 +3,9 @@
  * Unauthenticated one-shot preview: real score + ONE Before/After fix.
  * Rate limited PER_IP/day + 300/day global via Firestore atomic increments (fail-closed).
  *
- * Cost bound: ~1,300 input + ≤1,200 output tokens ≈ $0.022 worst case per call.
- * Caps: 3,000-char letter, no JD, no news, max_tokens 1200, 3/IP/day, 300/day global
- * → absolute worst-case spend ≈ $6.60/day (~$200/mo hard ceiling, set by the global cap).
+ * Cost bound: ~1,300 input + ≤1,400 output tokens ≈ $0.026 worst case per call.
+ * Caps: 3,000-char letter, no JD, no news, max_tokens 1400, 3/IP/day, 300/day global
+ * → absolute worst-case spend ≈ $7.80/day (~$235/mo hard ceiling, set by the global cap).
  */
 
 const FIREBASE_PROJECT_ID = 'ssurd-6400c';
@@ -89,7 +89,7 @@ export async function onRequestPost({ request, env }) {
       },
       body: JSON.stringify({
         model: 'claude-sonnet-4-6',
-        max_tokens: 1200,
+        max_tokens: 1400,
         messages: [{ role: 'user', content: buildTeaserPrompt(jobTitle, coverLetter) }],
       }),
     });
@@ -154,12 +154,17 @@ Scoring calibration (be honest — grade inflation helps no one):
 
 Also assess ATS (Applicant Tracking System) compatibility as a single 0-100 score with a verdict.
 
+Then write what the candidate can immediately use:
+- "tailoredOpening": the strongest opening paragraph they could send for THIS role. Copy-ready as written — no "[Company]" placeholders, no advice, just 2-3 sentences of first person, specific writing.
+- "improvement": the single most damaging line in the letter, quoted exactly, and the concrete rewrite that replaces it.
+
 Return ONLY the JSON object below. Do not include any other text or explanation:
 
 {
   "score": <overall score 0-100 integer>,
   "grade": <"S" | "A" | "B" | "C" | "D">,
   "summary": "<one-sentence honest assessment focusing on the single biggest factor, max 120 characters>",
+  "tailoredOpening": "<a ready-to-paste replacement for the opening paragraph — 2-3 sentences, first person, specific to this role, no clichés, no placeholder brackets, max 300 characters>",
   "scores": {
     "relevance": <0-100>,
     "specificity": <0-100>,

@@ -11,12 +11,12 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ssurd — Analysis History</title>
-<meta name="description" content="Review your past cover letter analyses and track your progress over time.">
+<title>Your history | Ssurd</title>
+<meta name="description" content="Every cover letter check you have run, with the versions side by side and the score moving over time.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ssurd">
-<meta property="og:title" content="Ssurd — Analysis History">
-<meta property="og:description" content="Review your past cover letter analyses and track your progress over time.">
+<meta property="og:title" content="Ssurd — Your history">
+<meta property="og:description" content="Past checks and versions side by side.">
 <meta property="og:url" content="https://ssurd.pages.dev/dashboard.html">
 <meta property="og:image" content="https://ssurd.pages.dev/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -25,30 +25,14 @@
 <meta name="twitter:image" content="https://ssurd.pages.dev/og-image.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233182f6'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='20' font-weight='700' font-family='system-ui'%3ES%3C/text%3E%3C/svg%3E">
 <script>(function(){var t=null;try{t=localStorage.getItem('ssurd_theme')}catch(e){}
-document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();
+document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();
 function ssurdToggleTheme(){var h=document.documentElement,
 n=h.getAttribute('data-theme')==='light'?'dark':'light';h.setAttribute('data-theme',n);
 try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
 <link rel="stylesheet" href="style.css">
 <style>
-main{padding:72px 32px 64px;max-width:960px;margin:0 auto}
-.hist-del{background:none;border:none;color:var(--t4);font-size:13px;cursor:pointer;padding:6px 8px;border-radius:var(--r-sm);transition:color .15s,background .15s;line-height:1;flex-shrink:0;margin-left:4px}
-.hist-del:hover{color:var(--red);background:var(--red-bg)}
-.hist-badges{display:flex;align-items:center;gap:6px;margin-top:4px}
-.hist-expand{background:none;border:1px solid var(--border);border-radius:var(--r-full);color:var(--t3);font-size:11px;font-weight:500;padding:2px 10px;cursor:pointer;transition:all .15s}
-.hist-expand:hover{border-color:var(--border-strong);color:var(--t1)}
-.hist-chain{margin:-4px 0 8px 24px;border-left:1px solid var(--border);padding-left:14px;display:flex;flex-direction:column;gap:6px}
-.hist-sub{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:10px 16px;cursor:pointer;transition:border-color .15s}
-.hist-sub:hover{border-color:var(--border-strong)}
-.hist-sub-l{display:flex;align-items:center;gap:10px;min-width:0}
-.hist-sub-v{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--primary);flex-shrink:0}
-.hist-sub-date{font-family:var(--mono);font-size:10px;color:var(--t4)}
-.hist-sub-score{font-family:var(--mono);font-size:13px;font-weight:700}
-@media(max-width:768px){
-  main{padding:68px 16px 48px}
-  .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .hist-summary{display:none}
-}
+main{padding:104px 28px 80px;max-width:1000px;margin:0 auto}
+@media(max-width:768px){main{padding:88px 18px 60px}}
 </style>
 </head>
 <body>
@@ -57,33 +41,31 @@ main{padding:72px 32px 64px;max-width:960px;margin:0 auto}
   <a href="index.html" class="nav-logo">Ss<span class="dot">.</span>urd</a>
   <div class="nav-mid">
     <a href="index.html" class="nav-lnk">Home</a>
-    <a href="write.html" class="nav-lnk">Analyze</a>
+    <a href="write.html" class="nav-lnk">Check a letter</a>
     <a href="dashboard.html" class="nav-lnk act">History</a>
     <a href="pricing.html" class="nav-lnk">Pricing</a>
   </div>
   <div class="nav-r">
     <button class="theme-btn" onclick="ssurdToggleTheme()" aria-label="Switch theme"></button>
-    <div id="navUser" class="hidden" style="display:flex;align-items:center;gap:10px">
+    <div id="navUser" class="hidden" style="align-items:center;gap:8px">
       <span id="navUserName" class="nav-uname"></span>
-      <button class="btn-ghost" onclick="handleLogout()">Log Out</button>
+      <button class="btn-ghost" onclick="handleLogout()">Log out</button>
     </div>
-    <a href="write.html" class="btn-solid" id="newAnalysisBtn">+ New Analysis</a>
-    <button id="navLoginBtn" class="btn-solid" onclick="location.href='index.html'">Log In</button>
+    <a href="write.html" class="btn-solid" id="newAnalysisBtn">New check</a>
+    <button id="navLoginBtn" class="btn-solid" onclick="location.href='index.html'">Log in</button>
   </div>
 </nav>
 
 <main>
   <div class="page-header">
-    <div class="page-eyebrow">Dashboard</div>
-    <h1 class="page-h1">Analysis History</h1>
-    <p class="page-sub">Review past results and track your cover letter progress over time.</p>
+    <h1 class="page-h1">Your history</h1>
+    <p class="page-sub">Every version you ran, and where the score went.</p>
   </div>
 
   <div id="loginPrompt" class="login-prompt hidden">
-    <div style="font-size:36px;margin-bottom:16px">✦</div>
-    <h2>Sign in to view your history</h2>
-    <p>Your past analyses are saved to your account.</p>
-    <a href="index.html?signup=1" class="btn-dark" style="padding:14px 32px;font-size:14px;text-decoration:none">Go to Sign In →</a>
+    <h2>Sign in to see your history</h2>
+    <p>Your checks are saved to your account, with every version kept.</p>
+    <a href="index.html?signup=1" class="btn-dark">Sign in →</a>
   </div>
 
   <div id="loadingState" class="loading-state">
@@ -95,10 +77,10 @@ main{padding:72px 32px 64px;max-width:960px;margin:0 auto}
     <div class="usage-card">
       <div class="usage-top">
         <div>
-          <div class="usage-plan" id="planLabel">Free Plan</div>
-          <div class="usage-remaining"><span id="remainingCount">-</span> <span>left this month</span></div>
+          <div class="usage-plan" id="planLabel">Free plan</div>
+          <div class="usage-remaining"><span id="remainingCount">-</span> <span>checks left this month</span></div>
         </div>
-        <a href="pricing.html" style="font-size:11px;color:var(--t3);text-decoration:none">Upgrade →</a>
+        <a href="pricing.html" style="font-size:13px;color:var(--primary);text-decoration:none;font-weight:500">Upgrade →</a>
       </div>
       <div class="usage-bar-track"><div class="usage-bar-fill" id="usageBarFill" style="width:0%"></div></div>
       <div class="usage-meta">
@@ -108,32 +90,31 @@ main{padding:72px 32px 64px;max-width:960px;margin:0 auto}
     </div>
 
     <div class="stats-grid">
-      <div class="stat-card"><div class="stat-label">Total Analyses</div><div class="stat-num" id="statTotal">-</div><div class="stat-sub">completed</div></div>
-      <div class="stat-card blue"><div class="stat-label">Average Score</div><div class="stat-num" id="statAvg">-</div><div class="stat-sub">/ 100</div></div>
-      <div class="stat-card green"><div class="stat-label">Best Score</div><div class="stat-num" id="statBest">-</div><div class="stat-sub">/ 100</div></div>
-      <div class="stat-card purple"><div class="stat-label">Best Improvement</div><div class="stat-num" id="statBestImp">-</div><div class="stat-sub">pts gained</div></div>
+      <div class="stat-card"><div class="stat-label">Checks run</div><div class="stat-num" id="statTotal">-</div></div>
+      <div class="stat-card blue"><div class="stat-label">Average score</div><div class="stat-num" id="statAvg">-</div></div>
+      <div class="stat-card green"><div class="stat-label">Best score</div><div class="stat-num" id="statBest">-</div></div>
+      <div class="stat-card"><div class="stat-label">Biggest gain</div><div class="stat-num" id="statBestImp">-</div><div class="stat-sub">points, one letter</div></div>
     </div>
 
     <div class="chart-card" id="chartCard" style="display:none">
       <div class="chart-header">
-        <div class="chart-title">Score Trend</div>
+        <div class="chart-title">Score over time</div>
         <div class="growth-badge hidden" id="growthBadge"><span id="growthValue"></span></div>
       </div>
       <div class="chart-wrap"><div class="chart-svg-wrap">
-        <svg id="trendChart" width="100%" height="140" viewBox="0 0 800 140" preserveAspectRatio="none"></svg>
+        <svg id="trendChart" width="100%" height="150" viewBox="0 0 800 150" preserveAspectRatio="none"></svg>
         <div class="chart-labels" id="chartLabels"></div>
       </div></div>
     </div>
 
-    <div class="list-header"><div class="list-title">Recent Analyses</div></div>
+    <div class="list-header"><div class="list-title">Recent checks</div></div>
     <div id="historyList"></div>
   </div>
 
   <div id="emptyState" class="empty-state hidden">
-    <div style="font-size:36px;margin-bottom:14px">✦</div>
-    <h3>No analyses yet</h3>
-    <p>Run your first cover letter analysis to get started!</p>
-    <a href="write.html" class="btn-dark" style="padding:14px 32px;font-size:14px;text-decoration:none">Start Analyzing →</a>
+    <h3>Nothing here yet</h3>
+    <p>Run your first check and it will show up here, with every revision after it.</p>
+    <a href="write.html" class="btn-primary">Check a letter →</a>
   </div>
 </main>
 
@@ -153,7 +134,7 @@ const app = initializeApp({
 });
 const auth=getAuth(app),db=getFirestore(app);
 const show=id=>{document.getElementById(id).classList.remove('hidden');};
-const hide=id=>document.getElementById(id).classList.add('hidden');
+const hide=id=>{document.getElementById(id).classList.add('hidden');};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
 
 onAuthStateChanged(auth, async user=>{
@@ -167,7 +148,7 @@ onAuthStateChanged(auth, async user=>{
   const plan=ud.plan||'free',limit=plan==='starter'?10:3;
   const currentMonth=new Date().toISOString().slice(0,7);
   const used=ud.monthlyUsageMonth===currentMonth?(ud.monthlyUsage||0):0;
-  document.getElementById('planLabel').textContent=plan==='admin'?'Admin':plan==='starter'?'Starter Plan':'Free Plan';
+  document.getElementById('planLabel').textContent=plan==='admin'?'Admin':plan==='starter'?'Starter plan':'Free plan';
   document.getElementById('remainingCount').textContent=plan==='admin'?'∞':Math.max(0,limit-used);
   document.getElementById('usageLabel').textContent=plan==='admin'?'Unlimited':`${used} of ${limit} used`;
   document.getElementById('usageBarFill').style.width=plan==='admin'?'100%':`${Math.min(100,(used/limit)*100)}%`;
@@ -187,71 +168,70 @@ onAuthStateChanged(auth, async user=>{
     if(docs.length===0){show('emptyState');return;}
     show('mainContent');document.getElementById('mainContent').style.display='block';
 
-  const scores=docs.map(d=>d.report?.score||0);
-  const avg=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
-  const best=Math.max(...scores);
-  document.getElementById('statTotal').textContent=docs.length;
-  document.getElementById('statAvg').textContent=avg;
-  document.getElementById('statBest').textContent=best;
+    const scores=docs.map(d=>d.report?.score||0);
+    const avg=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
+    const best=Math.max(...scores);
+    document.getElementById('statTotal').textContent=docs.length;
+    document.getElementById('statAvg').textContent=avg;
+    document.getElementById('statBest').textContent=best;
 
-  // Group revision chains by rootId (legacy docs fall back to their own id)
-  const groups=new Map();
-  docs.forEach(d=>{
-    const key=d.rootId||d.id;
-    if(!groups.has(key))groups.set(key,[]);
-    groups.get(key).push(d);
-  });
-  groups.forEach(arr=>arr.sort((a,b)=>(a.version||1)-(b.version||1)||((a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0))));
-  let bestImp=null;
-  groups.forEach(arr=>{
-    if(arr.length<2)return;
-    const d=(arr[arr.length-1].report?.score||0)-(arr[0].report?.score||0);
-    if(bestImp===null||d>bestImp)bestImp=d;
-  });
-  document.getElementById('statBestImp').textContent=bestImp===null?'—':(bestImp>=0?'+':'')+bestImp;
+    // Group revision chains by rootId (legacy docs fall back to their own id)
+    const groups=new Map();
+    docs.forEach(d=>{
+      const key=d.rootId||d.id;
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(d);
+    });
+    groups.forEach(arr=>arr.sort((a,b)=>(a.version||1)-(b.version||1)||((a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0))));
+    let bestImp=null;
+    groups.forEach(arr=>{
+      if(arr.length<2)return;
+      const d=(arr[arr.length-1].report?.score||0)-(arr[0].report?.score||0);
+      if(bestImp===null||d>bestImp)bestImp=d;
+    });
+    document.getElementById('statBestImp').textContent=bestImp===null?'—':(bestImp>=0?'+':'')+bestImp;
 
-  if(docs.length>=2){
-    document.getElementById('chartCard').style.display='block';
-    renderChart([...docs].reverse().slice(-8));
-    const diff=(docs[0].report?.score||0)-(docs[docs.length-1].report?.score||0);
-    const gb=document.getElementById('growthBadge');gb.classList.remove('hidden');
-    document.getElementById('growthValue').textContent=(diff>=0?'+':'')+diff+' pts';
-    gb.style.background=diff>=0?'var(--green-bg)':'var(--red-bg)';
-    gb.style.color=diff>=0?'var(--green)':'var(--red)';
-  }
+    if(docs.length>=2){
+      document.getElementById('chartCard').style.display='block';
+      renderChart([...docs].reverse().slice(-8));
+      const diff=(docs[0].report?.score||0)-(docs[docs.length-1].report?.score||0);
+      const gb=document.getElementById('growthBadge');gb.classList.remove('hidden');
+      document.getElementById('growthValue').textContent=(diff>=0?'+':'')+diff+' pts';
+      gb.style.background=diff>=0?'var(--green-bg)':'var(--red-bg)';
+      gb.style.color=diff>=0?'var(--green)':'var(--red)';
+    }
 
-  renderHistory(docs,groups);
+    renderHistory(docs,groups);
   } catch (error) {
     console.error("History load failed:", error);
     hide('loadingState');
     show('emptyState');
-    document.querySelector('#emptyState h3').textContent = 'Could not load data';
+    document.querySelector('#emptyState h3').textContent = 'Could not load your history';
     document.querySelector('#emptyState p').textContent = 'Please try again in a moment.';
   }
 });
 
 function renderChart(docs){
-  const W=800,H=140,P=14;
+  const W=800,H=150,P=16;
   const scores=docs.map(d=>d.report?.score||0);
   const mn=Math.max(0,Math.min(...scores)-15),mx=Math.min(100,Math.max(...scores)+15);
   const xS=(W-P*2)/(docs.length-1),yS=(H-P*2)/(mx-mn);
   const pts=scores.map((s,i)=>({x:P+i*xS,y:H-P-(s-mn)*yS}));
   const pathD=pts.map((p,i)=>`${i===0?'M':'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
   const areaD=pathD+` L${pts[pts.length-1].x},${H} L${pts[0].x},${H} Z`;
-  // SVG presentation attributes can't hold var() — colors must live in style=""
+  // SVG presentation attributes can't hold var() — colors live in style=""
   document.getElementById('trendChart').innerHTML=`
-    <defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" style="stop-color:var(--primary);stop-opacity:.12"/><stop offset="100%" style="stop-color:var(--primary);stop-opacity:0"/></linearGradient></defs>
-    <path id="chartLine" d="${pathD}" fill="none" style="stroke:var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" style="stop-color:var(--primary);stop-opacity:.10"/><stop offset="100%" style="stop-color:var(--primary);stop-opacity:0"/></linearGradient></defs>
+    <path id="chartLine" d="${pathD}" fill="none" style="stroke:var(--primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
     <g id="chartExtras" style="opacity:0;transition:opacity .5s ease">
       <path d="${areaD}" fill="url(#cg)"/>
-      ${pts.map((p,i)=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" style="fill:var(--primary)"/><text x="${p.x.toFixed(1)}" y="${(p.y-10).toFixed(1)}" text-anchor="middle" font-size="10" font-family="DM Mono" style="fill:var(--t2)" font-weight="500">${scores[i]}</text>`).join('')}
+      ${pts.map((p,i)=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" style="fill:var(--surface);stroke:var(--primary)" stroke-width="2.5"/><text x="${p.x.toFixed(1)}" y="${(p.y-13).toFixed(1)}" text-anchor="middle" font-size="11" font-family="Inter,sans-serif" style="fill:var(--t2)" font-weight="600">${scores[i]}</text>`).join('')}
     </g>`;
   document.getElementById('chartLabels').innerHTML=docs.map(d=>{
     const date=d.createdAt?.toDate?d.createdAt.toDate():new Date();
     return `<span>${date.getMonth()+1}/${date.getDate()}</span>`;
   }).join('');
 
-  // Draw the line in like it's being sketched, then fade in the fill/dots/labels — Toss-style chart reveal.
   const line=document.getElementById('chartLine'),extras=document.getElementById('chartExtras');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){
     extras.style.opacity='1';
@@ -273,7 +253,7 @@ function renderHistory(docs,groups){
   const list=document.getElementById('historyList');
   list.innerHTML='';
   const seen=new Set();
-  // docs are sorted newest-first; render each chain once, at its newest doc's position
+  // docs are newest-first; render each chain once, at its newest doc's position
   docs.forEach(d=>{
     const key=d.rootId||d.id;
     if(seen.has(key))return;
@@ -289,13 +269,13 @@ function renderHistory(docs,groups){
     const el=document.createElement('div');
     el.className='history-item';
     el.dataset.id=latest.id;
-    el.innerHTML=`<div class="hist-left"><div class="hist-date">${esc(dateStr)}</div><div class="hist-job">${esc(latest.jobTitle||'—')}</div><div class="hist-summary">${esc(summary)}</div>${isChain?`<div class="hist-badges"><span class="v-badge">v${latest.version||chain.length}</span><span class="delta-chip ${netDelta>=0?'up':'down'}" style="font-size:10px;padding:2px 8px">${netDelta>=0?'+':''}${netDelta} since v1</span><button class="hist-expand">${chain.length} versions ▾</button></div>`:''}</div><div class="hist-right"><div class="hist-stat"><div class="hist-stat-num" style="color:${sc}">${typeof score==='number'?score:'-'}</div><div class="hist-stat-lbl">Score</div></div><div class="hist-stat"><div class="hist-stat-num" style="color:var(--primary)">${esc(grade)}</div><div class="hist-stat-lbl">Grade</div></div><div class="hist-arrow">→</div></div>`;
+    el.innerHTML=`<div class="hist-left"><div class="hist-date">${esc(dateStr)}</div><div class="hist-job">${esc(latest.jobTitle||'—')}</div><div class="hist-summary">${esc(summary)}</div>${isChain?`<div class="hist-badges"><span class="v-badge">v${latest.version||chain.length}</span><span class="delta-chip ${netDelta>=0?'up':'down'}">${netDelta>=0?'+':''}${netDelta} since v1</span><button class="hist-expand">${chain.length} versions ▾</button></div>`:''}</div><div class="hist-right"><div class="hist-stat"><div class="hist-stat-num" style="color:${sc}">${typeof score==='number'?score:'-'}</div><div class="hist-stat-lbl">score</div></div><div class="hist-stat"><div class="hist-stat-num" style="color:var(--t3)">${esc(grade)}</div><div class="hist-stat-lbl">grade</div></div><div class="hist-arrow">→</div></div>`;
     el.addEventListener('click',()=>{location.href='write.html?id='+encodeURIComponent(latest.id);});
     const delBtn=document.createElement('button');
-    delBtn.className='hist-del';delBtn.innerHTML='✕';delBtn.title='Delete analysis';
+    delBtn.className='hist-del';delBtn.innerHTML='✕';delBtn.title='Delete this check';
     delBtn.addEventListener('click',async e=>{
       e.stopPropagation();
-      if(!confirm(isChain?'Delete the latest version of this analysis? Older versions stay.':'Delete this analysis? This cannot be undone.'))return;
+      if(!confirm(isChain?'Delete the latest version? Older versions stay.':'Delete this check? This cannot be undone.'))return;
       try{
         await deleteDoc(doc(db,'analyses',latest.id));
         location.reload();
