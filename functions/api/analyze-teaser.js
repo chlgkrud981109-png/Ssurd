@@ -1,16 +1,20 @@
 /**
  * Ssurd — POST /api/analyze-teaser
  * Unauthenticated one-shot preview: real score + ONE Before/After fix.
- * Rate limited 1/IP/day + 300/day global via Firestore atomic increments (fail-closed).
+ * Rate limited PER_IP/day + 300/day global via Firestore atomic increments (fail-closed).
  *
  * Cost bound: ~1,300 input + ≤1,200 output tokens ≈ $0.022 worst case per call.
- * Caps: 3,000-char letter, no JD, no news, max_tokens 1200, 1/IP/day, 300/day global
- * → absolute worst-case spend ≈ $6.60/day (~$200/mo hard ceiling).
+ * Caps: 3,000-char letter, no JD, no news, max_tokens 1200, 3/IP/day, 300/day global
+ * → absolute worst-case spend ≈ $6.60/day (~$200/mo hard ceiling, set by the global cap).
  */
 
 const FIREBASE_PROJECT_ID = 'ssurd-6400c';
 const FIRESTORE_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
 const DAILY_GLOBAL_CAP = 300;
+// Per-IP, not 1: carrier-grade NAT puts thousands of mobile visitors behind one
+// public IP, and a 1/IP rule was locking real first-time visitors out of the
+// preview entirely. The global cap is what bounds the spend.
+const PER_IP_CAP = 3;
 
 export async function onRequestPost({ request, env }) {
   const headers = {
@@ -66,8 +70,8 @@ export async function onRequestPost({ request, env }) {
     return new Response(JSON.stringify({ ok: false, error: 'Preview is unavailable right now — sign up free for 3 full analyses every month.' }), { status: 503, headers });
   }
 
-  if (ipCount > 1) {
-    return new Response(JSON.stringify({ ok: false, code: 'teaser_limit', error: "You've used today's free preview. Sign up free for 3 full analyses every month." }), { status: 429, headers });
+  if (ipCount > PER_IP_CAP) {
+    return new Response(JSON.stringify({ ok: false, code: 'teaser_limit', error: "You've used today's free previews. Sign up free for 3 full analyses every month — no credit card." }), { status: 429, headers });
   }
   if (globalCount > DAILY_GLOBAL_CAP) {
     return new Response(JSON.stringify({ ok: false, error: 'Preview is busy today — sign up free for your full report.' }), { status: 503, headers });

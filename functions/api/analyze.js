@@ -245,28 +245,67 @@ async function verifyFirebaseToken(token, projectId) {
 
 // ── 뉴스 수집 ──────────────────────────────────────────────────────────────
 
+// Google News RSS first (richer, real headlines); if Google bot-blocks the Worker
+// IP or times out, fall back to Hacker News so Starter's Company Intelligence
+// doesn't come back empty. Only companies with at least one item are returned.
 async function fetchCompanyNews(companies) {
   const results = await Promise.all(companies.map(async ({ name, domain }) => {
-    try {
-      const url = `https://news.google.com/rss/search?q=${encodeURIComponent(name)}+company&hl=en&gl=US&ceid=US:en`;
-      const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(5000) });
-      if (!res.ok) return null;
-      const xml = await res.text();
-      const items = [];
-      const itemRegex = /<item>([\s\S]*?)<\/item>/g;
-      let match;
-      while ((match = itemRegex.exec(xml)) !== null && items.length < 4) {
-        const block = match[1];
-        const title = (/<title><!\[CDATA\[(.*?)\]\]><\/title>/.exec(block)||/<title>(.*?)<\/title>/.exec(block)||[])[1]?.trim();
-        const link = (/<link>(.*?)<\/link>/.exec(block)||[])[1]?.trim();
-        const srcMatch = /<source url="(.*?)"/.exec(block);
-        const srcDomain = srcMatch ? new URL(srcMatch[1]).hostname.replace('www.','') : (domain || 'news');
-        if (title && link) items.push({ title, url: link, source: srcDomain });
-      }
-      return { company: name, domain: domain || '', news: items };
-    } catch { return null; }
+    const goog = await googleNews(name, domain).catch(() => []);
+    const items = goog.length ? goog : await hackerNews(name, domain).catch(() => []);
+    if (!items.length) return null;
+    return { company: name, domain: domain || '', news: items };
   }));
   return results.filter(Boolean);
+}
+
+async function googleNews(name, domain) {
+  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(name)}+company&hl=en&gl=US&ceid=US:en`;
+  const res = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(5000) });
+  if (!res.ok) return [];
+  const xml = await res.text();
+  if (!xml.includes('<item>')) return [];
+  const items = [];
+  const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+  let match;
+  while ((match = itemRegex.exec(xml)) !== null && items.length < 4) {
+    const block = match[1];
+    const title = (/<title><!\[CDATA\[(.*?)\]\]><\/title>/.exec(block)||/<title>(.*?)<\/title>/.exec(block)||[])[1]?.trim();
+    const link = (/<link>(.*?)<\/link>/.exec(block)||[])[1]?.trim();
+    const srcMatch = /<source url="(.*?)"/.exec(block);
+    const srcDomain = srcMatch ? safeHost(srcMatch[1]) : (domain || 'news');
+    if (title && link) items.push({ title: decodeEntities(title), url: link, source: srcDomain });
+  }
+  return items;
+}
+
+async function hackerNews(name, domain) {
+  const res = await fetch(
+    `https://hn.algolia.com/api/v1/search_by_date?query=${encodeURIComponent(name)}&tags=story&hitsPerPage=20`,
+    { signal: AbortSignal.timeout(4000) }
+  );
+  if (!res.ok) return [];
+  const data = await res.json();
+  const nameRe = new RegExp(`\\b${String(name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+  return (data.hits || [])
+    .filter(h => h.title && nameRe.test(h.title) && (h.points || 0) >= 10 && !/^(ask|show|tell) hn\b/i.test(h.title))
+    .slice(0, 4)
+    .map(h => ({
+      title: h.title,
+      url: h.url || `https://news.ycombinator.com/item?id=${h.objectID}`,
+      source: h.url ? safeHost(h.url) : 'news.ycombinator.com',
+    }));
+}
+
+function safeHost(u) {
+  try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; }
+}
+
+function decodeEntities(str) {
+  return String(str)
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 }
 
 // ── 프롬프트 ───────────────────────────────────────────────────────────────

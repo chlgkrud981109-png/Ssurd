@@ -11,8 +11,9 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ssurd — Land Your Dream Job</title>
-<meta name="description" content="Score your cover letter in 30 seconds. Instant feedback from a senior HR professional's perspective.">
+<title>Ssurd — Score Your Cover Letter Like a Recruiter (Free)</title>
+<meta name="description" content="Free AI cover letter analysis: a 100-point score, 6-point ATS check, the 7-second recruiter skim, JD match, and Before/After rewrites. No signup to start.">
+<link rel="canonical" href="https://ssurd.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ssurd">
 <meta property="og:title" content="Ssurd — Reads your cover letter like a recruiter, not a chatbot">
@@ -24,7 +25,32 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ssurd.pages.dev/og-image.png">
 <meta name="twitter:title" content="Ssurd — Land Your Dream Job">
-<meta name="twitter:description" content="Score your cover letter in 30 seconds. Instant feedback from a senior HR professional's perspective.">
+<meta name="twitter:description" content="100-point score, ATS check, recruiter skim, JD match — free, no signup. Try it with a sample letter.">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"SoftwareApplication",
+      "name":"Ssurd",
+      "applicationCategory":"BusinessApplication",
+      "operatingSystem":"Web",
+      "url":"https://ssurd.pages.dev/",
+      "description":"Cover letter analyzer that scores your letter the way a senior recruiter reads it: 100-point score, ATS check, recruiter skim heatmap, JD match, and sentence rewrites.",
+      "offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},{"@type":"Offer","price":"9","priceCurrency":"USD","name":"Starter"}]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"What exactly is an ATS check?","acceptedAnswer":{"@type":"Answer","text":"Most companies run applications through Applicant Tracking Software before a human reads them. Ssurd screens your letter the same way — keyword coverage, quantified results, structure, length, clichés, and contact info — and tells you exactly what would get filtered out."}},
+        {"@type":"Question","name":"Is my cover letter shared or used for training?","acceptedAnswer":{"@type":"Answer","text":"No. Your text is used only to generate your analysis and is stored in your private history, which you can delete anytime. Share links contain scores only — never your letter text."}},
+        {"@type":"Question","name":"Do I need the job description?","acceptedAnswer":{"@type":"Answer","text":"It is optional but strongly recommended. With the actual posting, Ssurd matches your letter requirement by requirement and your keyword analysis becomes far more accurate."}},
+        {"@type":"Question","name":"What's free and what's paid?","acceptedAnswer":{"@type":"Answer","text":"Free: 3 analyses a month with the full report — ATS check, JD matching, rewrites, and revision tracking. Starter ($9/mo): 10 analyses a month plus Company Intelligence."}}
+      ]
+    }
+  ]
+}
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233182f6'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='20' font-weight='700' font-family='system-ui'%3ES%3C/text%3E%3C/svg%3E">
 <script>(function(){var t=null;try{t=localStorage.getItem('ssurd_theme')}catch(e){}
 document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')})();
@@ -208,6 +234,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
       <div class="rv d3">
         <div class="hero-cta-row">
           <button class="btn-primary" style="padding:14px 36px;font-size:15px" onclick="handleCta()">Score my letter — no signup →</button>
+          <button class="btn-ghost" style="padding:14px 24px;font-size:14px" onclick="handleSampleCta()">Try a sample letter</button>
         </div>
         <div style="display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:14px">
           <span style="font-size:12px;color:var(--t4);display:flex;align-items:center;gap:5px"><span style="color:var(--green);font-weight:700">✓</span> No credit card</span>
@@ -438,6 +465,8 @@ const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.tar
 document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
 
 window.handleCta=()=>{gtag('event','cta_click',{button_location:'hero'});location.href='write.html';};
+// One-click sample: lands on the analyzer with a real (made-up) letter already loaded and runs the free preview
+window.handleSampleCta=()=>{gtag('event','cta_click',{button_location:'hero_sample'});location.href='write.html?sample=1';};
 // Teaser CTA deep-link: /?signup=1 opens the signup modal directly
 if(new URLSearchParams(location.search).get('signup')==='1'){
   setTimeout(()=>{openModal();switchTab('signup');},50);

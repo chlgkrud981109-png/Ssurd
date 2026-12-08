@@ -11,17 +11,20 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ssurd — Cover Letter Analysis</title>
-<meta name="description" content="Get your cover letter scored by AI trained on senior HR expertise. Score + tailored feedback in 30 seconds.">
+<title>Free Cover Letter Score + ATS Check | Ssurd</title>
+<meta name="description" content="Paste your cover letter and get a 100-point score, a 6-point ATS check, and the exact sentence where a recruiter stops reading — free, no signup required.">
+<link rel="canonical" href="https://ssurd.pages.dev/write">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ssurd">
-<meta property="og:title" content="Ssurd — Cover Letter Analysis">
-<meta property="og:description" content="Get your cover letter scored by AI trained on senior HR expertise. Score + tailored feedback in 30 seconds.">
-<meta property="og:url" content="https://ssurd.pages.dev/write.html">
+<meta property="og:title" content="Score your cover letter the way a recruiter reads it — free, no signup">
+<meta property="og:description" content="100-point score, 6-point ATS check, the 7-second recruiter skim, and Before/After rewrites. Try it with a sample letter in one click.">
+<meta property="og:url" content="https://ssurd.pages.dev/write">
 <meta property="og:image" content="https://ssurd.pages.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Score your cover letter the way a recruiter reads it — free, no signup">
+<meta name="twitter:description" content="100-point score, 6-point ATS check, recruiter skim, and Before/After rewrites. Try a sample letter in one click.">
 <meta name="twitter:image" content="https://ssurd.pages.dev/og-image.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233182f6'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='20' font-weight='700' font-family='system-ui'%3ES%3C/text%3E%3C/svg%3E">
 <script>(function(){var t=null;try{t=localStorage.getItem('ssurd_theme')}catch(e){}
@@ -118,6 +121,10 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
 .ci-card-title{font-size:13px;font-weight:600;color:var(--t1);margin-bottom:4px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ci-card-sum{font-size:12px;color:var(--t3);line-height:1.5}
 .ci-card-arrow{font-size:12px;color:var(--t4);flex-shrink:0;padding-top:2px}
+/* One-tap sample letter — fixes the empty-textarea drop-off */
+.sample-btn{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-family:var(--font);font-size:11.5px;font-weight:600;color:var(--primary);background:var(--primary-light);border:none;border-radius:var(--r-full);padding:5px 12px;cursor:pointer;line-height:1.3;transition:opacity .15s}
+.sample-btn:hover:not(:disabled){opacity:.8}
+.sample-btn:disabled{cursor:default}
 @media(max-width:768px){
   .r-hero-inner{flex-direction:column;align-items:flex-start}
   .score-blk{grid-template-columns:1fr}.score-l{border-right:none;border-bottom:1px solid var(--border)}
@@ -193,7 +200,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
   <section class="form-sec form-wide">
     <div class="form-top rv">
       <div style="font-size:13px;color:var(--t3);font-weight:500;margin-bottom:8px">Analysis</div>
-      <h2 class="form-h2">Paste your cover letter</h2>
+      <h1 class="form-h2">Paste your cover letter</h1>
       <p class="form-sub">100+ characters required to start analysis</p>
     </div>
     <div class="form-grid">
@@ -253,7 +260,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
         </div>
       </div>
 
-      <div class="step-lbl"><span class="step-n">3.</span> Your letter</div>
+      <div class="step-lbl"><span class="step-n">3.</span> Your letter<button type="button" class="sample-btn" id="sampleBtn" onclick="fillSample()">✦ Try a sample letter</button></div>
       <textarea id="coverLetter" class="f-letter" maxlength="3000" placeholder="Paste your cover letter or resume here.&#10;200+ characters will yield more accurate results."></textarea>
       <div class="f-meta">
         <span style="font-size:12px;color:var(--t4)">Minimum 100 characters</span>
@@ -524,7 +531,7 @@ async function fetchAndShowNews(company){
 }
 function renderNewsList(news){
   const list=document.getElementById('newsList');
-  if(!news.length){list.innerHTML='<div class="news-loading">No recent news found.</div>';return;}
+  if(!news.length){list.innerHTML='<div class="news-loading">No recent headlines for this company right now — your letter is still matched against your role and job posting.</div>';return;}
   list.innerHTML=news.map(item=>`
     <a class="news-card" href="${esc(item.url)}" target="_blank" rel="noopener">
       <div class="news-card-body">
@@ -569,11 +576,53 @@ function enterTeaserMode(){
   document.getElementById('analyzeBtn').textContent='✦ Get my free score — no signup';
   hide('usageRow');
   const spNote=document.querySelector('.sp-note');
-  if(spNote)spNote.insertAdjacentHTML('beforeend','<br><span style="color:var(--primary)">Preview mode — 1 free scan/day, no account.</span>');
+  if(spNote)spNote.insertAdjacentHTML('beforeend','<br><span style="color:var(--primary)">Preview mode — no account needed.</span>');
+}
+
+// ── Sample letter: the one-tap aha moment for visitors who would never paste their own draft ──
+const SAMPLE={
+  role:'Product Manager',
+  letter:`Dear Hiring Manager,
+
+I am writing to express my strong interest in the Product Manager position at your company. I am a hard-working, detail-oriented professional who is passionate about building great products and working in a fast-paced environment.
+
+In my previous role, I worked closely with engineering and design teams to help launch several features. I was responsible for gathering requirements, writing user stories, and making sure everyone was aligned on the roadmap. I also helped improve our product by talking to customers and analyzing feedback.
+
+I believe my skills in communication and teamwork would make me a great addition to your team. I am a quick learner and I always go above and beyond to get the job done. I would love the opportunity to discuss how I can contribute to your company's success.
+
+Thank you for your consideration.
+
+Sincerely,
+Jordan`
+};
+let samplePending=new URLSearchParams(location.search).get('sample')==='1';
+window.fillSample=()=>{
+  const roleEl=document.getElementById('jobTitle'),ta=document.getElementById('coverLetter');
+  if(roleEl)roleEl.value=SAMPLE.role;
+  ta.value=SAMPLE.letter;
+  document.getElementById('charCount').textContent=SAMPLE.letter.length;
+  hideErr();lcSchedule();
+  const b=document.getElementById('sampleBtn');
+  if(b){b.textContent='✓ Sample loaded';b.disabled=true;}
+  gtag('event','sample_letter',{mode:teaserMode?'teaser':'signed_in'});
+  if(teaserMode){
+    // Logged out: run the free preview right away — that is the whole point of the sample.
+    setTimeout(()=>startAnalysis(),120);
+  }else{
+    // Signed in: fill only. Never spend someone's monthly analysis on a sample unasked.
+    const btn=document.getElementById('analyzeBtn');
+    if(btn)btn.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+};
+function runPendingSample(){
+  if(!samplePending)return;
+  samplePending=false;
+  if(new URLSearchParams(location.search).get('id'))return; // history view wins
+  fillSample();
 }
 
 onAuthStateChanged(auth, async u=>{
-  if(!u){enterTeaserMode();return;}
+  if(!u){enterTeaserMode();runPendingSample();return;}
   teaserMode=false;
   cUser=u;hide('navLoginBtn');
   const nu=document.getElementById('navUser');nu.classList.remove('hidden');nu.style.display='flex';
@@ -607,6 +656,8 @@ onAuthStateChanged(auth, async u=>{
       document.getElementById('analyzeBtn').scrollIntoView({behavior:'smooth',block:'center'});
     }
   }catch{}
+
+  runPendingSample();
 
   const params=new URLSearchParams(window.location.search);
   const histId=params.get('id');
@@ -943,7 +994,7 @@ function renderTeaserResult(r,job){
   document.getElementById('impList').innerHTML=impHtml
     +`<div class="lock-badge" style="margin-top:14px">🔒 2 more priority fixes in the full report</div>`
     +`<div class="upgrade-card">
-      <div style="font-size:16px;font-weight:800;margin-bottom:8px">This was 1 of your 3 free monthly reports — unlocked with an account.</div>
+      <div style="font-size:16px;font-weight:800;margin-bottom:8px">That's 1 of 3 priority fixes — the rest are in the full report.</div>
       <ul style="list-style:none;font-size:13px;color:var(--t2);line-height:2;margin-bottom:14px">
         <li>✓ 3 full analyses every month — free forever</li>
         <li>✓ Recruiter skim heatmap + predicted interview questions</li>

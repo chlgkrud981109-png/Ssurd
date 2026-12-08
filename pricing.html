@@ -11,8 +11,9 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ssurd — Pricing</title>
-<meta name="description" content="Simple, transparent pricing. Start free. Upgrade when you need more.">
+<title>Pricing — Free Cover Letter Analysis, Starter $9/mo | Ssurd</title>
+<meta name="description" content="Free: 3 full cover letter analyses a month with ATS check and JD matching. Starter $9/mo: 10 analyses plus Company Intelligence. No credit card to start.">
+<link rel="canonical" href="https://ssurd.pages.dev/pricing">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ssurd">
 <meta property="og:title" content="Ssurd — Pricing">
@@ -61,7 +62,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
 .btn-plan-starter{width:100%;padding:14px;border-radius:var(--r-md);border:none;background:var(--inv-bg);color:var(--inv-fg);font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;transition:opacity .15s var(--ease);display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn-plan-starter:hover{opacity:.88}
 
-.paypal-note{font-size:11px;color:var(--t4);text-align:center;margin-top:10px}
+.checkout-note{font-size:11px;color:var(--t4);text-align:center;margin-top:10px}
 .free-note{font-size:11px;color:var(--t4);text-align:center;margin-top:10px}
 
 .faq-wrap{max-width:640px;margin:0 auto;padding:0 32px 80px}
@@ -148,8 +149,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
         <span class="feat-text" style="color:var(--t4)">Company Intelligence (news-based insights)</span>
       </li>
     </ul>
-    <a href="write.html" class="btn-plan-free">Start for Free →</a>
-    <div class="free-note">No credit card required</div>
+    <a href="write.html" class="btn-plan-free">Start for Free →</a>    <div class="free-note">No credit card required</div>
   </div>
 
   <!-- Starter Plan -->
@@ -190,8 +190,8 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
       </li>
     </ul>
 
-    <a id="starterBtn" href="index.html" class="btn-plan-starter">Get Started — $9/mo →</a>
-    <div class="paypal-note" id="starterNote" style="margin-top:10px">Secure checkout · Cancel anytime</div>
+    <a id="starterBtn" href="index.html?signup=1" class="btn-plan-starter">Get Started — $9/mo →</a>
+    <div class="checkout-note" id="starterNote" style="margin-top:10px">Secure checkout · Cancel anytime</div>
   </div>
 
 </div>
@@ -280,7 +280,7 @@ onAuthStateChanged(auth, async user => {
   } else {
     document.getElementById('navLoginBtn').classList.remove('hidden');
     document.getElementById('navUser').classList.add('hidden');
-    btn.href = 'index.html';
+    btn.href = 'index.html?signup=1'; // checkout needs an account, so open the signup form directly
     btn.addEventListener('click', () => gtag('event', 'pricing_click', { plan: 'starter' }));
   }
 });
