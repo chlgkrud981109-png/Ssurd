@@ -646,9 +646,8 @@ footer{padding:48px 32px;border-top:1px solid var(--border)}
   transform:rotate(var(--rot,0deg));opacity:0;
   animation:decoIn .7s var(--ease) .4s both}
 .deco>span{display:block;animation:decoFloat var(--dur,9s) ease-in-out var(--delay,0s) infinite;will-change:transform}
-.deco img{display:block;width:100%;height:auto;mix-blend-mode:multiply;
+.deco img{display:block;width:100%;height:auto;
   user-select:none;-webkit-user-drag:none;pointer-events:auto;cursor:pointer}
-:root[data-theme="dark"] .deco img{mix-blend-mode:normal;background:#ffffff;border-radius:20%}
 @keyframes decoIn{from{opacity:0;transform:translateY(10px) rotate(var(--rot,0deg)) scale(.92)}
   to{opacity:1;transform:translateY(0) rotate(var(--rot,0deg)) scale(1)}}
 @keyframes decoFloat{0%,100%{transform:translateY(0) rotate(0)}
