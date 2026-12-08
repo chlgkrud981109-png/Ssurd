@@ -1340,6 +1340,7 @@ window.improveReanalyze=()=>{
   gtag('event','reanalyze_start',{version:(cVersion||1)+1});
   hide('viewResult');show('viewInput');
   document.getElementById('analyzeBtn').disabled=false;
+  resetAnalyzeBtn();
   hideErr();
   if(cJob)document.getElementById('jobTitle').value=cJob;
   if(cLetter){document.getElementById('coverLetter').value=cLetter;document.getElementById('charCount').textContent=cLetter.length;}
@@ -1469,8 +1470,18 @@ window.resetToInput=()=>{
   revisionOf=null;hide('revBanner');
   if(cJob)document.getElementById('jobTitle').value=cJob;
   if(cLetter){document.getElementById('coverLetter').value=cLetter;document.getElementById('charCount').textContent=cLetter.length;}
+  resetAnalyzeBtn();
   window.scrollTo({top:0,behavior:'smooth'});
 };
+// A limit-hit swaps the main button for an upgrade/signup CTA. Coming back to the form
+// must put the real analyze action back, or the page is stuck selling.
+function resetAnalyzeBtn(){
+  const b=document.getElementById('analyzeBtn');
+  if(!b)return;
+  b.disabled=false;
+  b.onclick=()=>startAnalysis();
+  b.textContent=teaserMode?'✦ Get my free score — no signup':'✦ Analyze — includes ATS check';
+}
 window.handleLogout=async()=>{await signOut(auth);location.href='index.html';};
 </script>
 </body>
