@@ -60,14 +60,15 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
 <link rel="stylesheet" href="style.css">
 <style>
 /* ── Hero ─────────────────────────────────────────────── */
-.hero{padding:132px 28px 0;max-width:1080px;margin:0 auto}
+.hero{padding:132px 28px 110px;max-width:1080px;margin:0 auto}
 .hero-grid{display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:center}
 .hero-eyebrow{font-size:14px;font-weight:600;color:var(--primary);margin-bottom:18px;display:flex;align-items:center;gap:8px}
 .hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--primary)}
 .hero-h1{font-size:clamp(40px,6.2vw,68px);font-weight:700;line-height:1.06;letter-spacing:-.05em;margin-bottom:20px}
-.hero-h1 .muted{display:block;color:var(--t3);font-size:.52em;line-height:1.25;letter-spacing:-.04em;margin-top:10px}
+.hero-h1 .muted{display:block;color:var(--t3);font-size:.44em;line-height:1.3;letter-spacing:-.035em;margin-top:12px}
 .hero-sub{font-size:17px;line-height:1.65;color:var(--t2);max-width:520px;margin-bottom:32px}
-.mascot-wrap{background:#fff;border-radius:40px;line-height:0;display:flex;align-items:center;justify-content:center}
+.mascot-wrap{background:transparent;border-radius:40px;line-height:0;display:flex;align-items:center;justify-content:center}
+:root[data-theme="dark"] .mascot-wrap{background:#ffffff}
 .hero-mascot{width:100%;max-width:340px;height:auto;mix-blend-mode:multiply;user-select:none;-webkit-user-drag:none}
 
 /* instant try */
@@ -90,7 +91,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
 .try-err{font-size:13px;color:var(--red);margin:0 14px 8px;font-weight:500}
 
 /* ── Sections ─────────────────────────────────────────── */
-.band{background:var(--surface-dim);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:120px}
+.band{background:var(--surface-dim);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .sec{max-width:1080px;margin:0 auto;padding:96px 28px}
 .sec-tight{padding:88px 28px}
 .sec-label{font-size:14px;font-weight:600;color:var(--primary);margin-bottom:14px}
@@ -152,7 +153,8 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
 
 /* final cta */
 .cta{text-align:center;padding:104px 28px 112px}
-.cta-mascot{width:96px;height:auto;mix-blend-mode:multiply;margin-bottom:24px}
+.cta-mascot{width:108px;height:auto;mix-blend-mode:multiply;margin-bottom:24px;display:inline-block}
+:root[data-theme="dark"] .cta-mascot{mix-blend-mode:normal;background:#ffffff;border-radius:24px}
 .cta h2{font-size:clamp(30px,4.6vw,48px);font-weight:700;letter-spacing:-.045em;line-height:1.15;margin-bottom:14px}
 .cta p{font-size:16px;color:var(--t3);margin-bottom:32px}
 
@@ -245,8 +247,8 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
           <span>No signup · 3 free checks a month</span>
         </div>
       </div>
-      <div class="mascot-wrap rv d2">
-        <img src="mascot.png" alt="Ssurd mascot holding a checked cover letter" class="hero-mascot" width="680" height="680"/>
+      <div class="mascot-wrap rv d2 mascot-idle">
+        <img src="mascot.png" alt="Ssurd mascot" class="hero-mascot mascot-boing" width="680" height="680" onclick="pokeMascot(this)"/>
       </div>
     </div>
   </section>
@@ -343,7 +345,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
   <section class="sec">
     <div style="text-align:center;max-width:640px;margin:0 auto">
       <div class="sec-label rv">Pricing</div>
-      <h2 class="sec-h2 rv d1">Free to start. $9 when you need more.</h2>
+      <h2 class="sec-h2 rv d1">Free to start.<br>$9 when you need more.</h2>
       <p class="sec-p rv d2" style="margin:0 auto">No credit card to begin. The full report is on the free plan — Starter is for volume and company research.</p>
     </div>
     <div class="price-band">
@@ -390,7 +392,7 @@ try{localStorage.setItem('ssurd_theme',n)}catch(e){}}</script>
 
   <section class="cta">
     <div class="rv">
-      <img src="mascot.png" alt="" class="cta-mascot" width="680" height="680" aria-hidden="true"/>
+      <img src="mascot.png" alt="" class="cta-mascot mascot-boing" width="680" height="680" aria-hidden="true" onclick="pokeMascot(this)"/>
       <h2>Your next draft can be the good one.</h2>
       <p>Paste it. See what a recruiter sees. Fix the line that loses them.</p>
       <button class="btn-primary btn-lg" onclick="scrollToTry()">Check my letter — free</button>
@@ -468,6 +470,14 @@ window.startHero=()=>{
   location.href='write.html?go=1';
 };
 window.heroSample=()=>{gtag('event','cta_click',{button_location:'hero_sample'});location.href='write.html?sample=1';};
+// A tap on the mascot earns a little bounce — the same spring as hover, kept for
+// touch screens where :hover never fires.
+window.pokeMascot=el=>{
+  el.classList.remove('boing');
+  void el.offsetWidth;
+  el.classList.add('boing');
+  setTimeout(()=>el.classList.remove('boing'),800);
+};
 window.scrollToTry=()=>{
   const ta=document.getElementById('heroLetter');
   window.scrollTo({top:0,behavior:'smooth'});

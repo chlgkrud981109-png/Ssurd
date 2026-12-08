@@ -627,6 +627,20 @@ footer{padding:48px 32px;border-top:1px solid var(--border)}
 .mascot-chip{width:42px;height:42px;border-radius:50%;background:#ffffff;overflow:hidden;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;line-height:0}
 .mascot-chip img{width:100%;height:100%;object-fit:cover;object-position:50% 26%;mix-blend-mode:multiply;display:block}
 
+/* Idle breath + a spring bounce on hover/tap. The float lives on the wrapper and
+   the bounce on the image so the two never cancel each other out. */
+@keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes mascotBoing{0%{transform:scale(1,1)}22%{transform:scale(.9,1.12)}46%{transform:scale(1.08,.9)}70%{transform:scale(.97,1.03)}100%{transform:scale(1,1)}}
+@keyframes mascotHop{0%,100%{transform:translateY(0) scale(1,1)}22%{transform:translateY(-16px) scale(1.04,.96)}48%{transform:translateY(0) scale(.95,1.05)}70%{transform:translateY(-7px) scale(1.02,.98)}}
+.mascot-idle{animation:mascotFloat 7s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+.mascot-boing{transform-origin:50% 88%;cursor:pointer}
+.mascot-boing:hover,.mascot-boing.boing{animation:mascotBoing .75s cubic-bezier(.34,1.46,.5,1)}
+.lo-mascot{width:96px;height:96px;border-radius:50%;background:#ffffff;overflow:hidden;display:flex;align-items:center;justify-content:center;line-height:0;animation:mascotHop 1.5s cubic-bezier(.45,0,.55,1) infinite}
+.lo-mascot img{width:100%;height:100%;object-fit:cover;object-position:50% 26%;mix-blend-mode:multiply;display:block}
+@media (prefers-reduced-motion: reduce){
+  .mascot-idle,.mascot-boing:hover,.mascot-boing.boing,.lo-mascot{animation:none!important}
+}
+
 /* report section stagger */
 .reveal{opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .reveal.on{opacity:1;transform:none}
